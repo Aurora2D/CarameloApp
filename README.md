@@ -43,3 +43,7 @@ O projeto não promete anonimato absoluto. Para entregar mensagens, o servidor p
 - [ ] Modelo de sustentabilidade financeira
 - [ ] Modelo de ameaças e requisitos de segurança
 - [ ] Testes, auditorias e publicação do código
+
+## Licença
+
+O CarameloApp é distribuído sob a [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). Você pode usar, estudar, modificar e distribuir o código, inclusive comercialmente. Quem distribuir uma versão, ou oferecer uma versão modificada como serviço em rede, precisa disponibilizar o código-fonte correspondente sob a mesma licença.
