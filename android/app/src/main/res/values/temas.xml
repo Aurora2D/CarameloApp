@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Tema.Caramelo" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#2A1208</item>
+        <item name="android:windowBackground">#FFF8EE</item>
+    </style>
+</resources>

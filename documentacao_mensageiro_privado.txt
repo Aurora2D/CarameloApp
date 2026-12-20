@@ -1,0 +1,337 @@
+DOCUMENTAÇÃO DO PROJETO MENSAGEIRO PRIVADO — VERSÃO INICIAL Data:
+18/11/2026 Status: Documento de concepção inicial
+
+1.  VISÃO GERAL
+
+O projeto consiste em desenvolver um aplicativo de mensagens inspirado
+na simplicidade e familiaridade de uso do WhatsApp, mas com uma
+diferença central: a privacidade dos usuários deve ser respeitada.
+
+O objetivo não é criar uma plataforma de publicidade, rastreamento ou
+monetização baseada em dados pessoais. O aplicativo deve permitir que as
+pessoas conversem e compartilhem arquivos com segurança, sem transformar
+suas atividades em um produto comercial.
+
+A proposta é construir um mensageiro seguro, simples de usar, com código
+aberto e coleta mínima de dados.
+
+Princípio central: “Privacidade como princípio, não como complicação
+para o usuário.”
+
+2.  OBJETIVOS DO PROJETO
+
+-   Oferecer uma experiência de mensagens familiar e intuitiva.
+-   Proteger o conteúdo das conversas com criptografia de ponta a ponta.
+-   Não coletar dados para publicidade comportamental.
+-   Não vender dados pessoais ou históricos de uso.
+-   Evitar rastreamento, criação de perfis comerciais e analytics
+    desnecessários.
+-   Manter o código-fonte aberto para inspeção pública.
+-   Armazenar no servidor somente o necessário para o funcionamento do
+    serviço.
+-   Manter mensagens e arquivos protegidos por criptografia.
+
+3.  PRINCÍPIOS DE PRIVACIDADE
+
+3.1. Sem publicidade baseada em dados
+
+O aplicativo não deve exibir publicidade direcionada com base nas
+conversas, contatos, hábitos ou comportamento dos usuários.
+
+Não deverá: - Criar perfis publicitários. - Rastrear comportamento para
+fins comerciais. - Vender ou compartilhar dados pessoais com
+anunciantes. - Utilizar o conteúdo das conversas para segmentação. -
+Incorporar ferramentas de analytics invasivas sem necessidade
+operacional legítima.
+
+3.2. Coleta mínima de dados
+
+O sistema deve solicitar e armazenar apenas as informações necessárias
+para criar contas, localizar destinatários, encaminhar mensagens e
+manter o serviço funcionando.
+
+A arquitetura deverá evitar registros persistentes de: - Histórico de
+conversas no servidor em texto legível. - Relações entre contatos,
+quando tecnicamente possível. - Padrões de comportamento. - Horários e
+frequência de uso para fins analíticos. - Dados desnecessários de
+localização ou dispositivo.
+
+A minimização de dados deve ser documentada e revisada durante o
+desenvolvimento.
+
+Observação: não é correto prometer que o servidor jamais terá acesso a
+qualquer metadado. Para encaminhar mensagens, o serviço pode precisar
+processar informações técnicas, como conexões, endereçamento e estado de
+entrega. A meta é limitar esse processamento, não utilizá-lo para
+rastreamento e evitar sua retenção desnecessária.
+
+3.3. Código aberto
+
+O código-fonte deverá ser publicado em um repositório aberto, permitindo
+que a comunidade examine como o aplicativo funciona.
+
+A abertura do código, por si só, não prova que a versão distribuída
+corresponde ao código publicado. Como evolução do projeto, devem ser
+consideradas: - Versões assinadas. - Builds reproduzíveis. - Histórico
+público de alterações. - Revisões de dependências. - Auditorias
+independentes de segurança.
+
+4.  SEGURANÇA E CRIPTOGRAFIA
+
+4.1. Criptografia de ponta a ponta
+
+A criptografia de ponta a ponta (E2EE) é um requisito obrigatório.
+
+Isso significa que: - A mensagem é criptografada no dispositivo de quem
+envia. - O servidor recebe e encaminha o conteúdo criptografado. -
+Somente o dispositivo autorizado de quem recebe pode descriptografar a
+mensagem. - O servidor não deve possuir as chaves necessárias para ler o
+conteúdo das conversas.
+
+A criptografia deverá ser aplicada às mensagens e aos arquivos
+compartilhados.
+
+4.2. Não criar criptografia própria
+
+O projeto não deverá inventar algoritmos criptográficos próprios. Deve
+utilizar protocolos e bibliotecas reconhecidos, com histórico de análise
+e auditoria.
+
+O protocolo Signal foi citado como uma possível referência para a
+implementação de mensagens seguras. A escolha definitiva da biblioteca e
+do protocolo ainda deverá ser avaliada tecnicamente.
+
+A implementação deverá considerar, conforme suporte da tecnologia
+escolhida: - Sigilo futuro (forward secrecy). - Recuperação de segurança
+após eventual comprometimento de chaves. - Gerenciamento seguro de
+chaves por dispositivo. - Verificação da identidade dos contatos. -
+Proteção contra interceptação e adulteração de mensagens.
+
+5.  FUNCIONALIDADES DO ESCOPO INICIAL
+
+O primeiro lançamento deverá ser enxuto, concentrando-se nas funções
+essenciais de um mensageiro.
+
+Incluído no escopo inicial: - Conversas por texto. - Envio e recebimento
+de imagens. - Envio e recebimento de vídeos. - Compartilhamento de
+documentos e outros arquivos. - Entrega de mensagens quando o
+destinatário estiver temporariamente offline. - Interface simples e
+familiar.
+
+Fora do escopo inicial: - Chamadas de voz. - Chamadas de vídeo. -
+Recursos sociais ou feed público. - Publicidade. - Recursos avançados
+que não sejam essenciais à experiência de mensagens.
+
+Esses itens poderão ser reavaliados futuramente, sem comprometer os
+princípios de privacidade.
+
+6.  PROTEÇÃO DE ARQUIVOS E MÍDIAS
+
+Arquivos e mídias devem receber o mesmo nível de proteção das mensagens.
+
+O fluxo esperado é: 1. O arquivo é selecionado no dispositivo. 2. O
+aplicativo prepara e criptografa o conteúdo localmente. 3. O servidor
+recebe apenas os dados criptografados. 4. O servidor mantém
+temporariamente o conteúdo necessário à entrega. 5. O destinatário baixa
+o conteúdo criptografado. 6. O aplicativo do destinatário descriptografa
+o arquivo localmente.
+
+O projeto deverá evitar rotas de envio de arquivos que sejam menos
+privadas do que o envio de mensagens.
+
+Também deverão ser avaliadas medidas para proteger informações embutidas
+nos arquivos, como: - Nome original do arquivo. - Miniaturas. -
+Dimensões e características da imagem. - Metadados EXIF. - Outros
+metadados que possam revelar informações pessoais.
+
+A remoção ou criptografia desses dados deverá ser implementada com
+cuidado para não prejudicar a experiência do usuário.
+
+7.  ARQUITETURA CONCEITUAL
+
+A arquitetura inicial poderá ser composta por:
+
+7.1. Aplicativo cliente
+
+Responsável por: - Interface e experiência do usuário. - Criptografia e
+descriptografia local. - Gerenciamento de chaves. - Envio e recebimento
+de mensagens. - Preparação e proteção de arquivos. - Armazenamento local
+necessário ao funcionamento.
+
+7.2. Servidor de mensagens
+
+Responsável por: - Receber mensagens criptografadas. - Encaminhar
+mensagens aos destinatários. - Manter temporariamente mensagens não
+entregues. - Controlar a expiração e a confirmação de entrega. -
+Gerenciar o funcionamento básico do serviço.
+
+O servidor não deverá armazenar conversas em texto legível nem utilizar
+o conteúdo das mensagens para fins comerciais.
+
+7.3. Banco de dados
+
+O banco deverá armazenar somente os dados estritamente necessários ao
+funcionamento do serviço.
+
+A estrutura definitiva ainda não foi definida. O projeto deverá avaliar
+como armazenar contas, endereçamento, mensagens pendentes e estados de
+entrega sem criar um histórico desnecessário das relações entre
+usuários.
+
+7.4. Armazenamento temporário
+
+Mensagens e arquivos destinados a usuários offline poderão permanecer
+temporariamente no servidor, sempre criptografados.
+
+Ainda precisam ser definidos: - Prazo máximo de retenção. - Política de
+exclusão após entrega. - Política de expiração de mensagens não
+entregues. - Limites de tamanho e armazenamento. - Tratamento de falhas
+e tentativas de reenvio.
+
+8.  CAMADA DE ANONIMIZAÇÃO: PROPOSTA A SER SIMPLIFICADA
+
+Em discussões iniciais foi considerada uma camada avançada de
+anonimização, incluindo mixnets, Tor, tráfego de cobertura, padding e
+mecanismos de busca privada.
+
+Essa proposta foi considerada potencialmente complexa demais para a
+necessidade atual do produto.
+
+Decisão de direcionamento: - O projeto deve priorizar um mensageiro
+seguro e simples. - A criptografia de ponta a ponta é obrigatória. - A
+coleta de dados deve ser mínima. - Não é necessário adotar, desde o
+primeiro lançamento, uma infraestrutura sofisticada de anonimização. -
+Tecnologias adicionais de proteção de metadados poderão ser avaliadas se
+houver benefício real e viabilidade técnica.
+
+Não deverá ser prometido anonimato absoluto. Mesmo com criptografia,
+informações técnicas de conexão e entrega podem existir durante o
+funcionamento do serviço.
+
+9.  IDENTIFICAÇÃO E ADIÇÃO DE CONTATOS
+
+Foram discutidos quatro modelos possíveis:
+
+1.  Número de telefone: Modelo familiar ao WhatsApp. O número poderia
+    ser ocultado de outros usuários, conforme a arquitetura e as regras
+    de privacidade.
+
+2.  Nome de usuário: Cada pessoa teria um identificador, como @usuario.
+
+3.  Convite por link ou QR Code: A comunicação seria iniciada por meio
+    de um convite compartilhado.
+
+4.  Modelo híbrido: Nome de usuário combinado com QR Code para facilitar
+    a adição de contatos.
+
+A escolha ainda está pendente. Nenhum desses modelos deve ser tratado
+como decisão definitiva até a confirmação do responsável pelo projeto.
+
+10. NOTIFICAÇÕES E SERVIÇOS DE TERCEIROS
+
+Notificações push podem envolver serviços externos, como os provedores
+de notificações dos sistemas operacionais.
+
+Esses serviços podem receber alguns metadados técnicos. Por isso, a
+integração deverá ser avaliada com atenção.
+
+Princípios: - Não enviar conteúdo de mensagens em notificações de
+terceiros. - Preferir notificações genéricas quando possível. - Não
+compartilhar dados além do necessário. - Documentar claramente qualquer
+dependência externa e os dados processados por ela.
+
+A solução definitiva de notificações ainda não foi escolhida.
+
+11. EXPERIÊNCIA DO USUÁRIO
+
+O aplicativo deve ser simples, direto e familiar.
+
+A segurança deve funcionar em segundo plano, sem exigir que o usuário
+compreenda detalhes técnicos para conversar.
+
+Diretrizes: - Interface intuitiva. - Fluxo simples para iniciar
+conversas. - Envio de arquivos sem etapas desnecessárias. - Indicação
+clara de envio, entrega e falhas. - Mensagens de erro compreensíveis. -
+Nenhuma redução silenciosa do nível de segurança.
+
+12. COMPORTAMENTO EM FALHAS
+
+O aplicativo não deverá abandonar a criptografia ou recorrer
+silenciosamente a uma rota menos segura para conseguir enviar uma
+mensagem.
+
+Se uma operação segura estiver indisponível: - O aplicativo deverá
+informar o usuário. - A mensagem poderá permanecer armazenada
+localmente, protegida. - O envio poderá ser tentado novamente quando o
+serviço estiver disponível. - O usuário deverá saber quando a mensagem
+não foi enviada.
+
+Esse princípio evita que uma falha técnica provoque uma redução
+invisível da proteção.
+
+13. MODELO DE SUSTENTABILIDADE
+
+O projeto não deverá depender da venda de dados pessoais ou de
+publicidade comportamental.
+
+O modelo de financiamento ainda não foi definido. Alternativas poderão
+ser estudadas futuramente, desde que sejam compatíveis com a
+privacidade, a transparência e a confiança dos usuários.
+
+14. IDENTIDADE VISUAL
+
+Foi escolhida como referência visual uma mascote de cachorro caramelo,
+com expressão simpática e brincalhona, aparecendo por trás de um balão
+de conversa.
+
+A mascote deverá contribuir para uma identidade amigável e acessível,
+sem transmitir uma aparência excessivamente técnica ou corporativa.
+
+A identidade visual definitiva, nome do aplicativo, paleta de cores e
+demais elementos de marca ainda precisam ser definidos.
+
+15. DECISÕES JÁ ESTABELECIDAS
+
+-   Criar um mensageiro inspirado na facilidade de uso do WhatsApp.
+-   Priorizar segurança e privacidade.
+-   Utilizar criptografia de ponta a ponta.
+-   Não vender dados dos usuários.
+-   Não utilizar conversas para publicidade.
+-   Evitar rastreamento e coleta desnecessária.
+-   Manter o código-fonte aberto.
+-   Proteger mensagens e arquivos com o mesmo princípio de segurança.
+-   Começar com mensagens de texto e compartilhamento de arquivos.
+-   Não incluir chamadas de voz e vídeo no escopo inicial.
+-   Não inventar criptografia própria.
+-   Manter a experiência simples para o usuário.
+-   Utilizar uma mascote de cachorro caramelo como referência de
+    identidade visual.
+
+16. PONTOS PENDENTES PARA A PRÓXIMA ETAPA
+
+-   Escolher o método de identificação e adição de contatos.
+-   Definir nome e identidade visual do aplicativo.
+-   Escolher tecnologias para Android, iOS e eventual versão desktop.
+-   Avaliar bibliotecas e protocolos de criptografia.
+-   Definir a arquitetura do servidor.
+-   Definir o banco de dados e os dados mínimos necessários.
+-   Definir o prazo de retenção de mensagens e arquivos.
+-   Escolher a estratégia de notificações.
+-   Definir o modelo de hospedagem e operação.
+-   Definir o modelo de sustentabilidade financeira.
+-   Elaborar um modelo de ameaças e requisitos de segurança.
+-   Planejar testes, auditorias e publicação do código.
+
+17. DIRETRIZ FINAL
+
+O projeto não tem como objetivo competir com grandes mensageiros por
+quantidade de recursos ou complexidade de infraestrutura.
+
+A proposta é oferecer uma alternativa simples e confiável para pessoas
+que querem conversar com privacidade, sem publicidade baseada em seus
+dados e sem exploração comercial de suas atividades.
+
+A tecnologia deve servir à comunicação entre as pessoas — não
+transformar essa comunicação em uma fonte de vigilância ou monetização.
+
+FIM DO DOCUMENTO

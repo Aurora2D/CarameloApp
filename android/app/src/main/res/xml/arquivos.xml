@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="anexos" path="anexos/" />
+    <cache-path name="abertos" path="abertos/" />
+    <cache-path name="camera" path="camera/" />
+</paths>
