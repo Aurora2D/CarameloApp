@@ -111,7 +111,7 @@ fun TelaCadastro(m: Mensageiro, pronto: () -> Unit) {
         )
         Spacer(Modifier.height(10.dp))
         OutlinedTextField(
-            usuario, { usuario = it.lowercase().filter { c -> c.isLetterOrDigit() || c == '_' || c == '.' }.take(20) },
+            usuario, { usuario = it.lowercase().filter { c -> c in 'a'..'z' || c in '0'..'9' || c == '_' || c == '.' }.take(20) },
             label = { Text("Seu @ no Caramelo") }, prefix = { Text("@") }, singleLine = true,
             supportingText = { Text("É assim que a galera vai te achar. 3 a 20 letras, números, _ ou .") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii), modifier = Modifier.fillMaxWidth(),
@@ -236,7 +236,7 @@ private fun NovaConversa(m: Mensageiro, fechar: () -> Unit, abrir: (String) -> U
         text = {
             Column {
                 OutlinedTextField(
-                    alvo, { alvo = it.lowercase().removePrefix("@").filter { c -> c.isLetterOrDigit() || c == '_' || c == '.' }.take(20) },
+                    alvo, { alvo = it.lowercase().removePrefix("@").filter { c -> c in 'a'..'z' || c in '0'..'9' || c == '_' || c == '.' }.take(20) },
                     label = { Text("@ da pessoa") }, prefix = { Text("@") }, singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                 )

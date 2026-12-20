@@ -61,7 +61,9 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun App(m: Mensageiro) {
         val versao by m.versao.collectAsState()
-        if (!m.cadastrado) {
+        // Lido junto com a versão: quando o cadastro termina, a versão muda e a tela troca sozinha.
+        val cadastrado = remember(versao) { m.cadastrado }
+        if (!cadastrado) {
             TelaCadastro(m) { m.ligar(); pedirPermissaoAvisos() }
             return
         }
